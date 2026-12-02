@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <defs>
+    <radialGradient id="da-well" cx="50%" cy="55%" r="55%">
+      <stop offset="0" stop-color="#02121c"/>
+      <stop offset=".7" stop-color="#06303f"/>
+      <stop offset="1" stop-color="#0d5b73"/>
+    </radialGradient>
+    <linearGradient id="da-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8ffff"/>
+      <stop offset="1" stop-color="#1a9fb8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="48" cy="48" r="36" fill="url(#da-rim)" opacity=".9"/>
+  <circle cx="48" cy="49" r="30" fill="url(#da-well)"/>
+  <circle cx="48" cy="48" r="30" fill="none" stroke="#2fd3e6" stroke-opacity=".55" stroke-width="2"/>
+  <!-- symbol: ring (tinted, glows) -->
+  <circle cx="48" cy="49" r="13" fill="none" stroke="#2fd3e6" stroke-opacity=".28" stroke-width="9"/>
+  <circle cx="48" cy="49" r="13" fill="none" stroke="#6ff0ff" stroke-width="4"/>
+  <path d="M24 38a26 26 0 0 1 14-10" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+</svg>

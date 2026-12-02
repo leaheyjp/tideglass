@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <defs>
+    <radialGradient id="db-well" cx="50%" cy="55%" r="55%">
+      <stop offset="0" stop-color="#1a0b02"/>
+      <stop offset=".7" stop-color="#3b1c08"/>
+      <stop offset="1" stop-color="#7a3a10"/>
+    </radialGradient>
+    <linearGradient id="db-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0cf"/>
+      <stop offset="1" stop-color="#d9811a"/>
+    </linearGradient>
+  </defs>
+  <circle cx="48" cy="48" r="36" fill="url(#db-rim)" opacity=".9"/>
+  <circle cx="48" cy="49" r="30" fill="url(#db-well)"/>
+  <circle cx="48" cy="48" r="30" fill="none" stroke="#ffab2e" stroke-opacity=".55" stroke-width="2"/>
+  <!-- symbol: diamond -->
+  <path d="M48 32 64 49 48 66 32 49Z" fill="none" stroke="#ffab2e" stroke-opacity=".28" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M48 32 64 49 48 66 32 49Z" fill="none" stroke="#ffd27a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M24 38a26 26 0 0 1 14-10" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+</svg>

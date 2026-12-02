@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <defs>
+    <radialGradient id="a-body" cx="38%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#b9fbff"/>
+      <stop offset=".35" stop-color="#2fd3e6"/>
+      <stop offset="1" stop-color="#0a6f96"/>
+    </radialGradient>
+    <radialGradient id="a-caustic" cx="50%" cy="85%" r="45%">
+      <stop offset="0" stop-color="#e9ffff" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#e9ffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="a-sh" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <ellipse cx="50" cy="82" rx="30" ry="8" fill="#031c2a" opacity=".5" filter="url(#a-sh)"/>
+  <circle cx="48" cy="46" r="34" fill="url(#a-body)"/>
+  <circle cx="48" cy="46" r="34" fill="none" stroke="#e6ffff" stroke-opacity=".7" stroke-width="2"/>
+  <ellipse cx="48" cy="70" rx="20" ry="9" fill="url(#a-caustic)"/>
+  <!-- symbol: ring -->
+  <circle cx="48" cy="47" r="12" fill="none" stroke="#04384f" stroke-opacity=".9" stroke-width="6"/>
+  <circle cx="48" cy="47" r="12" fill="none" stroke="#f2ffff" stroke-width="3"/>
+  <!-- highlights -->
+  <path d="M26 36c2-10 10-17 20-18" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="66" cy="66" r="3" fill="#fff" opacity=".6"/>
+</svg>

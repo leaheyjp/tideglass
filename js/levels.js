@@ -3,7 +3,7 @@ window.TideglassLevels = [
   {
     "id": 1,
     "name": "First Tilt",
-    "hint": "Swipe right: every droplet slides until something stops it.",
+    "hint": "Swipe right. Droplets slide until stopped, and a matching drain catches its droplet as it passes over.",
     "grid": [
       "#....#",
       ".A..a.",

@@ -20,3 +20,16 @@ html, body { overflow: hidden; position: fixed; inset: 0; width: 100%; }
 /* a wrong/blocked-input flash for the move counter is handled by .is-bump / .is-over in art/style.css */
 .piece__body { pointer-events: none; }
 .ripple { z-index: 4; }
+
+/* narrow phones (360x640, 320x568): controls reflow so nothing clips; 375+ is unchanged */
+@media (max-width: 366px) {
+  :root { --pad-x: 12px; }
+  .controls { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; }
+  .dpad { grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(2, 48px); gap: 5px; }
+  .dpad .btn { width: 48px; height: 48px; min-height: 48px; }
+  .controls__side .btn { min-height: 48px; }
+  .controls__side .btn__label { display: none; }      /* icon-only Undo/Restart (aria-labels stay) */
+  .stat { min-width: 52px; padding: 6px 6px; }
+  .hud { gap: 6px; }
+  .hud__name { font-size: 16px; }
+}

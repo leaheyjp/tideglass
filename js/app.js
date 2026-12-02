@@ -251,7 +251,8 @@
   /* ----- level lifecycle ----- */
   function persistRun() {
     progress.run = game.seq.length && !game.won ? { level: game.id, seq: game.seq.join('') } : null;
-    progress.current = game.id;
+    // after beating a level (not the last), "Continue" should open the next unlocked level
+    progress.current = game.won && game.id < LEVELS.length ? game.id + 1 : game.id;
     saveProgress();
   }
   function cancelWinTimer() { if (game.winTimer) { clearTimeout(game.winTimer); game.winTimer = null; } }
@@ -435,10 +436,11 @@
         tryMove(dir);
         return;
       }
+      if ($('#win').classList.contains('is-open')) return;   // win overlay is modal: no shortcuts underneath it
       if (k === 'z' || k === 'Z') { e.preventDefault(); undo(); }
       else if (k === 'r' || k === 'R') { e.preventDefault(); restart(); }
       else if (k === 'm' || k === 'M') { setMuted(!progress.muted); }
-      else if (k === 'Escape' && !$('#win').classList.contains('is-open')) { showScreen('select'); }
+      else if (k === 'Escape') { showScreen('select'); }
     } else if (screen === 'select' && k === 'Escape') { showScreen('game'); }
   });
   // D-pad acts on pointerdown (instant, and immune to browsers swallowing a tap that follows a fast swipe);

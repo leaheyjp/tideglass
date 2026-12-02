@@ -1,0 +1,13 @@
+{
+  "name": "tideglass",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tideglass - a mobile browser puzzle game, served by a tiny dependency-free Node static server.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

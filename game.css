@@ -1,0 +1,22 @@
+/* Tideglass game-layer additions (title screen, warnings, fit rules). art/style.css stays untouched. */
+html, body { overflow: hidden; position: fixed; inset: 0; width: 100%; }
+.btn[disabled] { opacity: .4; pointer-events: none; }
+.btn--big { min-height: 56px; font-size: 20px; padding: 0 40px; border-radius: 18px; width: 100%; }
+.btn--small { min-height: 40px; font-size: 13px; padding: 0 14px; color: var(--ink-dim); }
+.hint.is-warn { border-color: var(--b); color: var(--b-hi); }
+.board-area { position: relative; }
+
+/* title */
+.title__top { display: flex; justify-content: flex-end; min-height: 56px; }
+.title__body { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+.title__logo { width: min(250px, 34vh, 70vw); height: auto; aspect-ratio: 1; border-radius: 28px; border: 1.5px solid var(--panel-edge); box-shadow: 0 14px 34px rgba(0, 8, 18, .55), inset 0 1px 0 rgba(255,255,255,.4); }
+.title__tag { margin: 0; color: var(--ink-dim); font-size: 15px; }
+.title__legend { display: flex; align-items: center; gap: 4px; font-size: 20px; color: var(--ink-dim); }
+.title__legend img { width: 40px; height: 40px; }
+.title__legend i { width: 14px; }
+.title__actions { width: 100%; max-width: 300px; display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+@media (max-height: 700px) { .title__body { gap: 8px; } .title__legend img { width: 32px; height: 32px; } .btn--big { min-height: 50px; } }
+
+/* a wrong/blocked-input flash for the move counter is handled by .is-bump / .is-over in art/style.css */
+.piece__body { pointer-events: none; }
+.ripple { z-index: 4; }

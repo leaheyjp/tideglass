@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" width="390" height="844">
+  <defs>
+    <linearGradient id="bg-g" x1="0" y1="0" x2=".3" y2="1">
+      <stop offset="0" stop-color="#0e5a74"/>
+      <stop offset=".5" stop-color="#0a3a52"/>
+      <stop offset="1" stop-color="#061d2e"/>
+    </linearGradient>
+    <radialGradient id="bg-glow" cx="30%" cy="18%" r="55%">
+      <stop offset="0" stop-color="#6fe8f2" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#6fe8f2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bg-glow2" cx="85%" cy="85%" r="50%">
+      <stop offset="0" stop-color="#ffb04a" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#ffb04a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="390" height="844" fill="url(#bg-g)"/>
+  <rect width="390" height="844" fill="url(#bg-glow)"/>
+  <rect width="390" height="844" fill="url(#bg-glow2)"/>
+  <!-- caustic light ribbons -->
+  <g fill="none" stroke="#bff7ff" stroke-linecap="round">
+    <path d="M-20 180c60-30 110 30 180 0s120-30 250 10" stroke-opacity=".10" stroke-width="14"/>
+    <path d="M-20 330c70 30 120-30 190 0s130 40 240-10" stroke-opacity=".07" stroke-width="22"/>
+    <path d="M-20 560c80-30 100 40 180 10s140-40 250 20" stroke-opacity=".08" stroke-width="16"/>
+    <path d="M-20 720c60 20 120-30 200 0s120 30 230-10" stroke-opacity=".06" stroke-width="24"/>
+  </g>
+  <!-- bubbles -->
+  <g fill="none" stroke="#dffbff" stroke-opacity=".28">
+    <circle cx="48" cy="120" r="9"/><circle cx="330" cy="210" r="6"/><circle cx="310" cy="640" r="12"/>
+    <circle cx="70" cy="700" r="7"/><circle cx="352" cy="420" r="4"/><circle cx="26" cy="470" r="5"/>
+  </g>
+</svg>

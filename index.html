@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061d2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tideglass">
+<meta name="description" content="Tideglass: tilt the glass maze and guide each droplet to its matching drain.">
+<link rel="icon" type="image/png" href="png/favicon-32.png">
+<!-- Canva-derived app icon (design DAHcmtsT8a8, cropped to 180px) -->
+<link rel="apple-touch-icon" href="png/icon-canva-180.png">
+<title>Tideglass</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body data-screen="title">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12" transform="translate(0 -5)"/></symbol>
+  <symbol id="i-restart" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+  <!-- ============ TITLE ============ -->
+  <section class="screen is-active" id="screen-title" aria-label="Title">
+    <div class="title__top">
+      <button class="btn btn--ghost btn--icon btn--mute" id="btn-mute-title" aria-pressed="true" aria-label="Unmute sound"><span class="icon-on"><svg aria-hidden="true"><use href="#i-sound"/></svg></span><span class="icon-off"><svg aria-hidden="true"><use href="#i-mute"/></svg></span></button>
+    </div>
+    <div class="title__body">
+      <img class="title__logo" id="title-logo" src="png/logo-canva-512.png" alt="Tideglass" width="512" height="512">
+      <p class="title__tag">Tilt the glass. Guide each droplet home.</p>
+      <div class="title__legend" aria-label="Each droplet drains into the drain with its own symbol">
+        <img src="assets/droplet-a.svg" alt="Aqua ring droplet"><span aria-hidden="true">&rarr;</span><img src="assets/drain-a.svg" alt="aqua ring drain">
+        <i></i>
+        <img src="assets/droplet-b.svg" alt="Amber diamond droplet"><span aria-hidden="true">&rarr;</span><img src="assets/drain-b.svg" alt="amber diamond drain">
+      </div>
+      <div class="title__actions">
+        <button class="btn btn--primary btn--big" id="btn-play">Play</button>
+        <button class="btn btn--wide" id="btn-title-levels">Levels</button>
+      </div>
+      <button class="btn btn--ghost btn--small" id="btn-reset">Reset progress</button>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section class="screen" id="screen-game" aria-label="Game">
+    <header class="hud">
+      <button class="btn btn--icon" id="btn-levels" aria-label="Level select"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <div class="hud__title"><div class="hud__level" id="hud-level">Level 1</div><div class="hud__name" id="hud-name">&nbsp;</div></div>
+      <div class="hud__stats">
+        <div class="stat glass" id="stat-moves" role="status" aria-label="Moves"><span class="stat__label">Moves</span><span class="stat__value" id="moves">0</span></div>
+        <div class="stat glass" aria-label="Target"><span class="stat__label">Target</span><span class="stat__value" id="target">0</span></div>
+      </div>
+    </header>
+    <p class="hint glass" id="hint"></p>
+
+    <div class="board-area" id="board-area">
+      <div class="board-wrap" id="board-wrap">
+        <div class="board" id="board"></div>
+      </div>
+    </div>
+
+    <footer class="controls">
+      <div class="controls__side">
+        <button class="btn" id="btn-undo" aria-label="Undo move" disabled><svg aria-hidden="true"><use href="#i-undo"/></svg><span class="btn__label">Undo</span></button>
+      </div>
+      <div class="dpad" role="group" aria-label="Tilt board">
+        <button class="btn dpad__up" data-dir="up" aria-label="Tilt up"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+        <button class="btn dpad__left" data-dir="left" aria-label="Tilt left"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+        <button class="btn dpad__down" data-dir="down" aria-label="Tilt down"><svg aria-hidden="true"><use href="#i-down"/></svg></button>
+        <button class="btn dpad__right" data-dir="right" aria-label="Tilt right"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+      </div>
+      <div class="controls__side controls__side--right">
+        <button class="btn" id="btn-restart" aria-label="Restart level"><svg aria-hidden="true"><use href="#i-restart"/></svg><span class="btn__label">Restart</span></button>
+        <button class="btn btn--ghost btn--mute" id="btn-mute" aria-pressed="true" aria-label="Unmute sound"><span class="icon-on"><svg aria-hidden="true"><use href="#i-sound"/></svg></span><span class="icon-off"><svg aria-hidden="true"><use href="#i-mute"/></svg></span></button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ============ LEVEL SELECT ============ -->
+  <section class="screen" id="screen-select" aria-label="Level select">
+    <header class="select__head">
+      <button class="btn btn--icon" id="btn-select-back" aria-label="Back to game"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+      <div class="select__title">Levels</div>
+      <button class="btn btn--icon btn--mute" id="btn-mute-select" aria-pressed="true" aria-label="Unmute sound"><span class="icon-on"><svg aria-hidden="true"><use href="#i-sound"/></svg></span><span class="icon-off"><svg aria-hidden="true"><use href="#i-mute"/></svg></span></button>
+    </header>
+    <img class="select__logo" src="assets/logo.svg" alt="Tideglass">
+    <p class="select__sub">Tilt the glass. Guide each droplet home.</p>
+    <div class="level-grid" id="level-grid"></div>
+  </section>
+
+  <!-- ============ WIN OVERLAY ============ -->
+  <div class="overlay" id="win" role="dialog" aria-modal="true" aria-labelledby="win-title" aria-hidden="true">
+    <div class="win-card glass">
+      <div class="win-card__eyebrow" id="win-eyebrow">Level 1 complete</div>
+      <h2 class="win-card__title" id="win-title">Both drained!</h2>
+      <div class="win-card__pair"><img src="assets/droplet-a.svg" alt="Aqua ring droplet"><img src="assets/droplet-b.svg" alt="Amber diamond droplet"></div>
+      <div class="win-card__stats">
+        <div><b id="win-moves">0</b><span>Moves</span></div>
+        <div><b id="win-target">0</b><span>Target</span></div>
+        <div><b id="win-best">0</b><span>Best</span></div>
+      </div>
+      <div class="win-card__badge" id="win-badge">Target met</div>
+      <div class="win-card__actions">
+        <button class="btn btn--primary" id="btn-next">Next level</button>
+        <div class="win-card__row">
+          <button class="btn btn--wide" id="btn-replay">Replay</button>
+          <button class="btn btn--wide" id="btn-win-levels">Levels</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
